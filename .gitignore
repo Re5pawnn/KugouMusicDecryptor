@@ -1,0 +1,35 @@
+# Build outputs
+/build/
+/dist/
+/x64/
+/kugoutest/x64/
+/KugouDecryptor.UI/bin/
+/KugouDecryptor.UI/obj/
+/KugouDecryptor.UI/publish/
+
+# Visual Studio / MSBuild
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.recipe
+*.tlog
+*.lastbuildstate
+*.log
+*.suo
+*.user
+*.VC.db
+*.opendb
+
+# Runtime outputs and temporary files
+*.mp3
+*.flac
+*.ogg
+*.bin
+*.tmp
+
+# OS/editor files
+.DS_Store
+Thumbs.db

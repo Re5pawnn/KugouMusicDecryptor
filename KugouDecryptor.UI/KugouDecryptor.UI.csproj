@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KugouDecryptor</AssemblyName>
+    <RootNamespace>KugouDecryptor.UI</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DecryptCoreSourcePath>$(MSBuildProjectDirectory)\..\x64\Release\kugoutest.exe</DecryptCoreSourcePath>
+  </PropertyGroup>
+
+  <Target Name="CopyDecryptCoreToBuildOutput" AfterTargets="Build" Condition="Exists('$(DecryptCoreSourcePath)')">
+    <Copy SourceFiles="$(DecryptCoreSourcePath)" DestinationFiles="$(TargetDir)kugou_decrypt_cli.exe" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyDecryptCoreToPublish" AfterTargets="Publish">
+    <Error Condition="!Exists('$(DecryptCoreSourcePath)')" Text="Missing decrypt core executable: $(DecryptCoreSourcePath). Build the C++ project first." />
+    <Copy SourceFiles="$(DecryptCoreSourcePath)" DestinationFiles="$(PublishDir)kugou_decrypt_cli.exe" />
+  </Target>
+
+</Project>
